@@ -1,0 +1,64 @@
+.forecast-section {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 1.5rem 2rem;
+  backdrop-filter: blur(12px);
+}
+
+.forecast-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.forecast-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: 80px 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.forecast-day {
+  font-weight: 600;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.forecast-icon {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.forecast-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.forecast-temps {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  .high {
+    color: #fff;
+  }
+
+  .low {
+    color: rgba(255, 255, 255, 0.55);
+  }
+}

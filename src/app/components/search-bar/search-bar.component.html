@@ -1,0 +1,28 @@
+<div class="search-wrap">
+  <div class="search-input-wrap">
+    <span class="icon-search" aria-hidden="true">🔍</span>
+    <input
+      type="text"
+      class="search-input"
+      [value]="query()"
+      (input)="onInput($any($event.target).value)"
+      placeholder="Search city or place..."
+      autocomplete="off"
+    />
+    @if (loading()) {
+      <span class="spinner" aria-hidden="true"></span>
+    }
+  </div>
+  @if (open() && suggestions().length) {
+    <ul class="suggestions" role="listbox">
+      @for (loc of suggestions(); track loc.id) {
+        <li role="option">
+          <button type="button" (click)="select(loc)" class="suggestion-item">
+            <span class="suggestion-name">{{ loc.name }}</span>
+            <span class="suggestion-meta">{{ loc.admin1 ? loc.admin1 + ', ' : '' }}{{ loc.country }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

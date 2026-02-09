@@ -1,0 +1,21 @@
+@if (forecast(); as f) {
+  <section class="forecast-section" aria-label="7-day forecast">
+    <h2 class="forecast-title">7-day forecast</h2>
+    <div class="forecast-list">
+      @for (day of f.daily.time; track trackByIndex($index)) {
+        @let info = getWeatherInfo(f.daily.weather_code[$index]);
+        @let date = getDayLabel(day);
+        <div class="forecast-row">
+          <span class="forecast-day">{{ date }}</span>
+          <span class="forecast-icon" aria-hidden="true">{{ info.icon }}</span>
+          <span class="forecast-desc">{{ info.label }}</span>
+          <span class="forecast-temps">
+            <span class="high">{{ f.daily.temperature_2m_max[$index] | number:'1.0-0' }}°</span>
+            <span class="low">{{ f.daily.temperature_2m_min[$index] | number:'1.0-0' }}°</span>
+          </span>
+        </div>
+      }
+    </div>
+  </section>
+}
+

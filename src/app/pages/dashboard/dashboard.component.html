@@ -1,0 +1,36 @@
+<div class="dashboard">
+  <header class="header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌤️</span>
+      <h1 class="app-title">Weather</h1>
+    </div>
+    <div class="search-area" (click)="$event.stopPropagation()">
+      <app-search-bar (locationSelected)="onLocationSelected($event)" />
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="error-banner" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="dismiss" (click)="clearError()" aria-label="Dismiss">×</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loading-state">
+      <div class="loading-spinner"></div>
+      <p>Loading weather…</p>
+    </div>
+  } @else if (forecast()) {
+    <main class="main">
+      <app-current-weather [forecast]="forecast()!" [location]="location()" />
+      <app-forecast-list [forecast]="forecast()!" />
+    </main>
+  } @else {
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">🔍</span>
+      <h2>Search for a city</h2>
+      <p>Use the search bar above to get current weather and a 7-day forecast.</p>
+    </div>
+  }
+</div>
